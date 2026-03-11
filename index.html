@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Luas Bangun Datar</title>
+</head>
+<body>
+
+    <h1>Hasil Perhitungan Luas Dwi Fatwa Makarim</h1>
+    <div id="hasil"></div>
+
+    <script>
+        // 1. Menghitung Luas Persegi Panjang
+        // Rumus: panjang * lebar
+        let panjangPP = 10;
+        let lebarPP = 5;
+        let luasPersegiPanjang = panjangPP * lebarPP; // Operator perkalian (*)
+
+        // 2. Menghitung Luas Bujur Sangkar (Persegi)
+        // Rumus: sisi * sisi
+        let sisi = 8;
+        let luasBujurSangkar = sisi * sisi;
+
+        // 3. Menghitung Luas Segitiga
+        // Rumus: 0.5 * alas * tinggi
+        let alas = 6;
+        let tinggi = 12;
+        let luasSegitiga = 0.5 * alas * tinggi;
+
+        // Menampilkan hasil ke halaman HTML
+        const wadah = document.getElementById('hasil');
+        wadah.innerHTML = `
+            <p><strong>Persegi Panjang:</strong> Panjang ${panjangPP}, Lebar ${lebarPP} = ${luasPersegiPanjang}</p>
+            <p><strong>Bujur Sangkar:</strong> Sisi ${sisi} = ${luasBujurSangkar}</p>
+            <p><strong>Segitiga:</strong> Alas ${alas}, Tinggi ${tinggi} = ${luasSegitiga}</p>
+        `;
+
+        // Menampilkan hasil ke Console (F12 di browser)
+        console.log("Luas Persegi Panjang:", luasPersegiPanjang);
+        console.log("Luas Bujur Sangkar:", luasBujurSangkar);
+        console.log("Luas Segitiga:", luasSegitiga);
+    </script>
+    
+</body>
+</html>
