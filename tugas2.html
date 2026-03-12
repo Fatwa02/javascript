@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas 2 - Data Gaji Pegawai</title>
+    <style>
+        table { width: 60%; border-collapse: collapse; margin: 20px 0; font-family: sans-serif; }
+        th, td { border: 1px solid #333; padding: 10px; text-align: left; }
+        thead { background-color: #f2f2f2; }
+        tfoot { background-color: #eee; font-weight: bold; }
+    </style>
+</head>
+<body>
+<center>
+    <h2>Data Rincian Gaji Pegawai</h2>
+
+    <table id="tabelPegawai">
+        <thead>
+            <tr>
+                <th>Keterangan</th>
+                <th>Data / Nilai</th>
+            </tr>
+        </thead>
+        <tbody id="isiTabel">
+            </tbody>
+        <tfoot id="totalTabel">
+            </tfoot>
+    </table>
+
+    <script>
+        // 1. Inisialisasi Data Pegawai
+        let nama = "Dodi Prayodi";
+        let umur = 25;
+        let jabatan = "Manajer";
+        let status = "Menikah";
+
+        // 2. Menentukan Gaji Pokok dengan Kondisi (if)
+        let gajiPokok = 0;
+        if (jabatan === "Manajer") {
+            gajiPokok = 15000000;
+        } else if (jabatan === "Asisten Manajer") {
+            gajiPokok = 10000000;
+        } else if (jabatan === "Staff") {
+            gajiPokok = 5000000;
+        }
+
+        // 3. Menghitung Tunjangan Jabatan (15% dari gapok)
+        let tunjanganJabatan = 0.15 * gajiPokok;
+
+        // 4. Menghitung BPJS (10% dari gapok)
+        let bpjs = 0.1 * gajiPokok;
+
+        // 5. Menghitung Tunjangan Keluarga dengan Ternary Operator
+        // Jika status "Menikah", dapat 20% dari gapok. Jika tidak, 0.
+        let tunjanganKeluarga = (status === "Menikah") ? 0.2 * gajiPokok : 0;
+
+        // 6. Menghitung Total Gaji
+        let totalGaji = gajiPokok + tunjanganJabatan + tunjanganKeluarga - bpjs;
+
+        // 7. Menampilkan ke Tabel HTML
+        const body = document.getElementById('isiTabel');
+        const foot = document.getElementById('totalTabel');
+
+        body.innerHTML = `
+            <tr><td>Nama Pegawai</td><td>${nama}</td></tr>
+            <tr><td>Umur</td><td>${umur} Tahun</td></tr>
+            <tr><td>Jabatan</td><td>${jabatan}</td></tr>
+            <tr><td>Status</td><td>${status}</td></tr>
+            <tr><td>Gaji Pokok</td><td>Rp ${gajiPokok.toLocaleString('id-ID')}</td></tr>
+            <tr><td>Tunjangan Jabatan (15%)</td><td>Rp ${tunjanganJabatan.toLocaleString('id-ID')}</td></tr>
+            <tr><td>BPJS (10%)</td><td>Rp ${bpjs.toLocaleString('id-ID')}</td></tr>
+            <tr><td>Tunjangan Keluarga (20%)</td><td>Rp ${tunjanganKeluarga.toLocaleString('id-ID')}</td></tr>
+        `;
+
+        foot.innerHTML = `
+            <tr>
+                <td>TOTAL GAJI BERSIH</td>
+                <td>Rp ${totalGaji.toLocaleString('id-ID')}</td>
+            </tr>
+        `;
+    </script>
+</body>
+</html>
